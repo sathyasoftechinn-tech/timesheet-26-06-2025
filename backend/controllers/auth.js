@@ -4,13 +4,22 @@ const ErrorResponse = require('../utils/errorResponse');
 
 module.exports.login = asyncHandler(async (req, res, next) => {
   const { email, password } = req.body;
+console.log("BODY:", req.body);
 
+const user = await User.findOne({ email }).populate("role");
+
+console.log("USER:", user);
+
+console.log("DB NAME:", User.db.name);
+if (user) {
+  const isMatch = await user.matchPassword(password);
+  console.log("PASSWORD MATCH:", isMatch);
+}
   if (!email || !password) {
     return next(new ErrorResponse(400, 'Email and password required'));
   }
 
   // ✅ POPULATE ROLE HERE (CRITICAL)
-  const user = await User.findOne({ email }).populate('role');
 
   if (!user) {
     return next(new ErrorResponse(401, 'Invalid email or password'));

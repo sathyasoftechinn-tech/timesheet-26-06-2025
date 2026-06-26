@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const connectDB = async () => {
-  const URI = process.env.DB_CONNECTION_STRING;
+  const URI = `${process.env.DB_CONNECTION_STRING}/${process.env.DB_NAME}`;
 
   if (!URI) {
     console.error('❌ DB_CONNECTION_STRING is missing in .env');
@@ -10,9 +10,9 @@ const connectDB = async () => {
 
   try {
     console.log('⏳ Connecting to MongoDB...');
-    
+
     await mongoose.connect(URI, {
-      serverSelectionTimeoutMS: 5000, // fail fast
+      serverSelectionTimeoutMS: 5000,
     });
 
     console.log('✅ SUCCESSFULLY CONNECTED TO DATABASE');
